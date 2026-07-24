@@ -6,7 +6,7 @@ from llm_service import call_llm_api
 from config import (
     EXTRACTION_SYSTEM_PROMPT, GENERATION_SYSTEM_PROMPT, 
     NO_MATCH_IDENTIFIER, AUTOMATION_INTERVAL_SECONDS, 
-    ELECHUB_API_URL, ELECHUB_API_KEY, EXTRACTION_MODEL, GENERATION_MODEL,
+    LLM_API_URL, LLM_API_KEY, EXTRACTION_MODEL, GENERATION_MODEL,
     IMAP_SERVER, IMAP_PORT, SMTP_SERVER, SMTP_PORT, EMAIL_ADDRESS, EMAIL_PASSWORD, IMAP_DRAFTS_FOLDER
 )
 from global_state import stats, stop_automation_flag
@@ -20,7 +20,7 @@ def _process_single_email(mail: EmailMessage, client: EmailClient):
         # Étape 1: Extraction d'informations
         extracted_str = call_llm_api(
             EXTRACTION_SYSTEM_PROMPT, mail.body, EXTRACTION_MODEL, 
-            ELECHUB_API_URL, ELECHUB_API_KEY, stats,
+            LLM_API_URL, LLM_API_KEY, stats,
             temperature=0.0, mime_type="application/json"
         )
         if not extracted_str:
@@ -31,7 +31,7 @@ def _process_single_email(mail: EmailMessage, client: EmailClient):
         # Étape 2: Génération de réponse
         response_html = call_llm_api(
             GENERATION_SYSTEM_PROMPT, extracted_str, GENERATION_MODEL,
-            ELECHUB_API_URL, ELECHUB_API_KEY, stats,
+            LLM_API_URL, LLM_API_KEY, stats,
             temperature=0.2
         )
         if not response_html:

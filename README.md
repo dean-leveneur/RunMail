@@ -15,7 +15,7 @@ RunMail se connecte à une boîte邮件 IMAP, lit les nouveaux messages, génèr
 ## Stack
 
 - **Python** (Flask, imaplib, smtplib)
-- **API** — OpenAI / LLM compatible (ElectronHub)
+- **API** — OpenAI / LLM compatible (LLM Provider)
 - **Front** — HTML/CSS/JS (interface web embarquée)
 - **Auth** — connexion directe IMAP/SMTP (mot de passe d'application)
 

@@ -4,9 +4,9 @@ from dotenv import load_dotenv, dotenv_values
 from utils import get_exe_dir, logger, load_text_from_file, encode_image_to_base64
 
 # Valeurs par défaut pour le .env
-DEFAULT_ENV = """# API ElectronHub
-ELECHUB_API_URL=https://api.electronhub.ai/v1/chat/completions
-ELECHUB_API_KEY=VOTRE_CLE_API
+DEFAULT_ENV = """# API LLM Provider
+LLM_API_URL=https://api.llm-provider.com/v1/chat/completions
+LLM_API_KEY=VOTRE_CLE_API
 
 # Modèles LLM
 EXTRACTION_MODEL=gemini-1.5-flash-8b
@@ -41,8 +41,8 @@ ENV_FIELDS = [
     ("EMAIL_ADDRESS", "Adresse e-mail"),
     ("EMAIL_PASSWORD", "Mot de passe e-mail"),
     ("IMAP_DRAFTS_FOLDER", "Dossier Brouillons IMAP"),
-    ("ELECHUB_API_KEY", "Clé API ElectronHub"),
-    ("ELECHUB_API_URL", "URL API ElectronHub"),
+    ("LLM_API_KEY", "Clé API LLM Provider"),
+    ("LLM_API_URL", "URL API LLM Provider"),
     ("EXTRACTION_MODEL", "Modèle Extraction"),
     ("GENERATION_MODEL", "Modèle Génération"),
     ("IMAP_SERVER", "Serveur IMAP"),
@@ -51,9 +51,9 @@ ENV_FIELDS = [
     ("SMTP_PORT", "Port SMTP"),
 ]
 
-# --- ElectronHub API Configuration ---
-ELECHUB_API_URL = os.getenv("ELECHUB_API_URL", "https://api.electronhub.ai/v1/chat/completions")
-ELECHUB_API_KEY = os.getenv("ELECHUB_API_KEY")
+# --- LLM Provider API Configuration ---
+LLM_API_URL = os.getenv("LLM_API_URL", "https://api.llm-provider.com/v1/chat/completions")
+LLM_API_KEY = os.getenv("LLM_API_KEY")
 EXTRACTION_MODEL = os.getenv("EXTRACTION_MODEL", "gemini-1.5-flash-8b")
 GENERATION_MODEL = os.getenv("GENERATION_MODEL", "gemini-1.5-flash-8b")
 

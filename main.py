@@ -1,12 +1,12 @@
 import os
 import threading
 from utils import logger, resource_path
-from config import ELECHUB_API_KEY
+from config import LLM_API_KEY
 from web_server import app, open_browser
 
 def main():
     # Vérification des configurations requises
-    missing_env = not ELECHUB_API_KEY
+    missing_env = not LLM_API_KEY
     missing_files = []
     required_files = [
         "prompts/extraction_prompt.txt",
@@ -18,7 +18,7 @@ def main():
             missing_files.append(file)
 
     if missing_env:
-        logger.warning("ELECHUB_API_KEY manquant dans le fichier .env. L'application attendra la configuration via l'interface web.")
+        logger.warning("LLM_API_KEY manquant dans le fichier .env. L'application attendra la configuration via l'interface web.")
     if missing_files:
         logger.warning(f"Fichiers requis manquants: {', '.join(missing_files)}. L'application attendra la configuration via l'interface web.")    
         

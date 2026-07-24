@@ -10,7 +10,7 @@ from dotenv import dotenv_values
 
 from utils import get_exe_dir, logger, resource_path
 from config import (
-    ENV_FIELDS, ELECHUB_API_KEY, IMAP_SERVER, SMTP_SERVER, 
+    ENV_FIELDS, LLM_API_KEY, IMAP_SERVER, SMTP_SERVER, 
     EMAIL_ADDRESS, EMAIL_PASSWORD, IMAP_PORT, SMTP_PORT, IMAP_DRAFTS_FOLDER
 )
 from email_client import EmailClient
@@ -47,7 +47,7 @@ def automation_start():
     # Import ici pour éviter les importations circulaires
     from automation import automation_worker
     
-    essentials = ["ELECHUB_API_KEY", "IMAP_SERVER", "SMTP_SERVER", "EMAIL_ADDRESS", "EMAIL_PASSWORD"]
+    essentials = ["LLM_API_KEY", "IMAP_SERVER", "SMTP_SERVER", "EMAIL_ADDRESS", "EMAIL_PASSWORD"]
     missing_vars = [v for v in essentials if not os.getenv(v)]
     if missing_vars:
         return jsonify({
@@ -160,7 +160,7 @@ def api_settings_status():
         with open(env_path, "r", encoding="utf-8") as f:
             env_content = f.read()
     # Vérifie la présence des variables essentielles
-    essentials = ["ELECHUB_API_KEY", "IMAP_SERVER", "SMTP_SERVER", "EMAIL_ADDRESS", "EMAIL_PASSWORD"]
+    essentials = ["LLM_API_KEY", "IMAP_SERVER", "SMTP_SERVER", "EMAIL_ADDRESS", "EMAIL_PASSWORD"]
     missing_vars = [v for v in essentials if not os.getenv(v)]
     # Vérifie les prompts
     prompts = {
