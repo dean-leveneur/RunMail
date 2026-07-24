@@ -36,4 +36,4 @@ Développé dans le cadre d'un stage à La Réunion pour automatiser la gestion 
 
 ---
 
-Projet privé — Dean
+Projet perso — Dean
