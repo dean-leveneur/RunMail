@@ -43,7 +43,7 @@ class EmailClient:
                         sender = email.utils.parseaddr(msg.get("From"))[1]
 
                         # Exclusion de l'expéditeur spécifique
-                        if sender.lower() == "runhelico@bookings.checkfront.com":
+                        if sender.lower() == "booking@example.com":
                             continue
 
                         body = ""
