@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RunMail - Automatisation de messagerie</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body>
+    <div class="overlay" id="settingsOverlay"></div>
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notification-message">Opération réussie</span>
+    </div>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-mail-bulk"></i> RunMail Automatisation</h1>
+            <p>Solution intelligente de gestion et réponse automatique aux emails</p>
+            <div id="connectionStatus" class="status-badge status-disconnected">
+                <i class="fas fa-plug"></i> Non connecté
+            </div>
+        </div>
+        <div class="dashboard">
+            <!-- Authentication Card -->
+            <div class="card">
+                <h2><i class="fas fa-key"></i> Connexion à la messagerie</h2>
+                <div id="authSection">
+                    <div class="control-group">
+                        <button id="testButton" class="button button-success" onclick="testConnection()">
+                            <i class="fas fa-plug"></i> Tester la connexion
+                        </button>
+                        <button class="button button-outline" onclick="openSettings()">
+                            <i class="fas fa-cog"></i> Paramètres
+                        </button>
+                    </div>
+                </div>
+                <div id="authError" class="error-message hidden">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span>Erreur de connexion</span>
+                </div>
+                <div class="auth-info">
+                    <p><i class="fas fa-info-circle"></i> Configurez vos paramètres de messagerie dans l'onglet Paramètres avant de vous connecter.</p>
+                </div>
+            </div>
+            <!-- Automation Control Card -->
+            <div class="card">
+                <h2><i class="fas fa-robot"></i> Contrôle de l'automatisation</h2>
+                <div class="control-group">
+                    <button id="startButton" class="button button-success" onclick="startAutomation()" disabled>
+                        <i class="fas fa-play"></i> Démarrer
+                    </button>
+                    <button id="stopButton" class="button button-danger" onclick="stopAutomation()" disabled>
+                        <i class="fas fa-stop"></i> Arrêter
+                    </button>
+                </div>
+                <div class="activity-status">
+                    <div class="status-item">
+                        <span class="status-label">Statut :</span>
+                        <span class="status-value" id="automationStatus">Non démarré</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">Prochaine vérification :</span>
+                        <span class="status-value" id="nextCheck">-</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Statistics Card -->
+            <div class="card">
+                <h2><i class="fas fa-chart-line"></i> Statistiques</h2>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-value" id="emailsProcessed">0</div>
+                        <div class="stat-label">Emails traités</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="responsesGenerated">0</div>
+                        <div class="stat-label">Réponses générées</div>
+                    </div>
+                </div>
+                <div class="activity-status">
+                    <div class="status-item">
+                        <span class="status-label">Dernière activité :</span>
+                        <span class="status-value" id="lastActivity">Aucune</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">Dernière erreur :</span>
+                        <span class="status-value" id="lastError">Aucune</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Logs Card -->
+        <div class="log-container">
+            <div class="log-header">
+                <h2><i class="fas fa-clipboard-list"></i> Journal d'activité</h2>
+                <div>
+                    <span class="btn-icon" onclick="clearLogs()" title="Effacer les logs">
+                        <i class="fas fa-trash-alt"></i>
+                    </span>
+                </div>
+            </div>
+            <div id="logArea" class="log-area">
+                <div class="log-entry">
+                    <span class="log-time">[00:00:00]</span>
+                    <span>Application initialisée. Prêt à démarrer.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Settings Panel -->
+    <div id="settingsPanel" class="hidden">
+        <div class="settings-header">
+            <h2><i class="fas fa-cog"></i> Paramètres RunMail</h2>
+            <button class="btn-icon" onclick="closeSettings()" title="Fermer">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="settings-content">
+            <form id="envForm" onsubmit="saveEnvFields();return false;">
+                <h3><i class="fas fa-envelope"></i> Configuration Messagerie</h3>
+                <div class="env-grid" id="envFields"></div>
+                <h3 style="margin-top:30px;"><i class="fas fa-comment-alt"></i> Prompts</h3>
+                <div class="form-group">
+                    <label>Prompt Extraction :</label>
+                    <textarea id="extractionEditor"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Prompt Génération :</label>
+                    <textarea id="generationEditor"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Signature (HTML) :</label>
+                    <textarea id="signatureEditor"></textarea>
+                </div>
+                <div class="form-group" style="margin-top: 20px; padding: 15px; background: #fff8e6; border-radius: 10px;">
+                    <p style="color: #e67e22;"><i class="fas fa-exclamation-triangle"></i> <b>Important :</b> Après modification des paramètres, redémarrez l'application pour appliquer les changements.</p>
+                </div>
+                <div class="settings-footer">
+                    <button class="button button-outline" type="button" onclick="closeSettings()">
+                        <i class="fas fa-times"></i> Annuler
+                    </button>
+                    <button class="button button-success" type="submit">
+                        <i class="fas fa-save"></i> Enregistrer tout
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
