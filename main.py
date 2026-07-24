@@ -5,7 +5,7 @@ from config import LLM_API_KEY
 from web_server import app, open_browser
 
 def main():
-    # Vérification des configurations requises
+    """Point d'entrée principal : vérifie la configuration, puis lance le serveur Flask avec ouverture du navigateur"""
     missing_env = not LLM_API_KEY
     missing_files = []
     required_files = [

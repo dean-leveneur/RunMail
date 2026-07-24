@@ -1,9 +1,7 @@
 import os
-import sys
 import threading
 import webbrowser
 import time
-from pathlib import Path
 from flask import Flask, jsonify, request, render_template
 from flask_cors import CORS
 from dotenv import dotenv_values

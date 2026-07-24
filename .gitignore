@@ -25,3 +25,7 @@ env/
 # OS
 Thumbs.db
 .DS_Store
+
+# Assets binaires (trop lourds pour le repo)
+icon.ico
+*.ico

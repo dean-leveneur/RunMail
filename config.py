@@ -1,6 +1,5 @@
 import os
-from pathlib import Path
-from dotenv import load_dotenv, dotenv_values
+from dotenv import load_dotenv
 from utils import get_exe_dir, logger, load_text_from_file, encode_image_to_base64
 
 # Valeurs par défaut pour le .env

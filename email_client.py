@@ -28,6 +28,7 @@ class EmailClient:
         self.drafts_folder = drafts_folder
 
     def fetch_new_emails(self, top=3):
+        """Récupère les N derniers emails non lus depuis la boîte de réception"""
         mails = []
         with imaplib.IMAP4_SSL(self.imap_server, self.imap_port) as imap:
             imap.login(self.email_address, self.email_password)
@@ -62,6 +63,7 @@ class EmailClient:
         return mails
 
     def mark_email_as_read(self, email_id):
+        """Marque un email comme lu (flag \\\\Seen) dans la boîte de réception"""
         with imaplib.IMAP4_SSL(self.imap_server, self.imap_port) as imap:
             imap.login(self.email_address, self.email_password)
             imap.select("INBOX")
@@ -69,6 +71,7 @@ class EmailClient:
             imap.logout()
 
     def create_draft_reply(self, original_email_id, html_body):
+        """Crée un brouillon de réponse dans le dossier Drafts à partir d'un email original"""
         # Récupère l'email original pour le reply-to
         with imaplib.IMAP4_SSL(self.imap_server, self.imap_port) as imap:
             imap.login(self.email_address, self.email_password)
@@ -108,6 +111,7 @@ class EmailClient:
             imap.logout()
 
     def test_connection(self):
+        """Teste la connexion IMAP (et SMTP) avec les identifiants configurés"""
         try:
             with imaplib.IMAP4_SSL(self.imap_server, self.imap_port) as imap:
                 imap.login(self.email_address, self.email_password)
