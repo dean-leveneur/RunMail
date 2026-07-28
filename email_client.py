@@ -59,16 +59,14 @@ class EmailClient:
                         else:
                             body = msg.get_payload(decode=True).decode(msg.get_content_charset() or "utf-8", errors="ignore")
                         mails.append(EmailMessage(id=num.decode(), sender=sender, subject=subject, body=body))
-            imap.logout()
         return mails
 
     def mark_email_as_read(self, email_id):
-        """Marque un email comme lu (flag \\\\Seen) dans la boîte de réception"""
+        """Marque un email comme lu (flag \\Seen) dans la boîte de réception"""
         with imaplib.IMAP4_SSL(self.imap_server, self.imap_port) as imap:
             imap.login(self.email_address, self.email_password)
             imap.select("INBOX")
             imap.store(email_id, '+FLAGS', '\\Seen')
-            imap.logout()
 
     def create_draft_reply(self, original_email_id, html_body):
         """Crée un brouillon de réponse dans le dossier Drafts à partir d'un email original"""
@@ -81,7 +79,6 @@ class EmailClient:
             to_addr = email.utils.parseaddr(msg.get("From"))[1]
             subject = "Re: " + str(make_header(decode_header(msg["Subject"])))
             in_reply_to = msg.get("Message-ID")
-            imap.logout()
 
         # Prépare le message
         reply = MIMEMultipart("alternative")
@@ -108,14 +105,12 @@ class EmailClient:
             flags = '\\Draft'
             date = imaplib.Time2Internaldate(time.time())
             imap.append(self.drafts_folder, flags, date, reply.as_bytes())
-            imap.logout()
 
     def test_connection(self):
         """Teste la connexion IMAP (et SMTP) avec les identifiants configurés"""
         try:
             with imaplib.IMAP4_SSL(self.imap_server, self.imap_port) as imap:
                 imap.login(self.email_address, self.email_password)
-                imap.logout()
             with smtplib.SMTP(self.smtp_server, self.smtp_port) as smtp:
                 smtp.starttls()
                 smtp.login(self.email_address, self.email_password)
