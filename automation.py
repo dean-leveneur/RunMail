@@ -57,8 +57,8 @@ def _process_single_email(mail: EmailMessage, client: EmailClient):
         stats['last_error'] = f"Erreur traitement email: {e}"
         try:
             client.mark_email_as_read(mail.id)
-        except:
-            pass
+        except Exception as err:
+            logger.warning(f"Impossible de marquer l'email {mail.id} comme lu: {err}")
 
 def automation_worker():
     """Fonction principale du thread d'automatisation"""
