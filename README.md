@@ -2,6 +2,8 @@
 
 Assistant IA de réponse aux e-mails — projet de stage chez **Run Hélicoptères** (La Réunion).
 
+![Interface de RunMail Automatisation](assets/runmail-interface.png)
+
 ## À quoi ça sert ?
 
 RunMail se connecte à une boîte mail IMAP, lit les nouveaux messages, génère une réponse via API LLM (OpenAI / compatible), et enregistre un brouillon prêt à être envoyé. Le tout depuis une interface web Flask.
