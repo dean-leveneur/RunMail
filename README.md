@@ -1,4 +1,4 @@
-# RunMail — Assistant de réponse aux e-mails (IA)
+# RunMail : assistant de réponse aux e-mails (IA)
 
 > Outil interne développé pendant mon stage chez RunHélico (La Réunion) : il lit les e-mails entrants, propose une réponse rédigée par IA et l'enregistre en brouillon. Utilisé en conditions réelles pendant le stage, environ 50 e-mails par jour.
 
@@ -55,4 +55,4 @@ Python 3 · Flask 3.1 · API OpenAI · IMAP / SMTP · python-dotenv
 
 ## Contexte
 
-Projet réalisé en autonomie pendant mon stage ouvrier chez RunHélico (juin – juillet 2025, La Réunion) : besoin repéré sur place, outil proposé, développé et utilisé en conditions réelles par l'équipe.
+Projet réalisé en autonomie pendant mon stage ouvrier chez RunHélico (juin-juillet 2025, La Réunion) : besoin repéré sur place, outil proposé, développé et utilisé en conditions réelles par l'équipe.
