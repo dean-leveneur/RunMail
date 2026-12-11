@@ -20,6 +20,12 @@ En stage, les réponses e-mail prenaient du temps : chaque demande client demand
 
 ![Interface RunMail](assets/runmail-interface.png)
 
+## Démo
+
+Interface web avec une configuration de démonstration : tableau de bord, panneau de paramètres (identifiants, modèles, prompts) et test de connexion. La boucle d'automatisation (lecture des e-mails, génération de brouillons par IA) nécessite une vraie boîte mail et une clé API, elle n'est pas montrée ici.
+
+![Démo RunMail](assets/runmail-demo.gif)
+
 ## Architecture
 
 ```
