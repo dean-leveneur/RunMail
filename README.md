@@ -55,6 +55,17 @@ python main.py
 
 L'interface s'ouvre dans le navigateur sur `http://localhost:5000`.
 
+## Tests
+
+Tests unitaires pytest dans `tests/` : appels LLM moqués, IMAP/SMTP moqués, traitement automatique des e-mails, routes Flask avec le client de test. Aucun appel réseau réel, aucune vraie clé API.
+
+```bash
+pip install -r requirements-test.txt
+python -m pytest
+```
+
+Les tests sont aussi lancés automatiquement à chaque push (GitHub Actions, `.github/workflows/ci.yml`).
+
 ## Stack
 
 Python 3 · Flask 3.1 · API OpenAI · IMAP / SMTP · python-dotenv
